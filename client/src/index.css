@@ -171,9 +171,9 @@
 
   /* Frosted glass sticky navigation */
   .glass-header {
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
   }
 
   /* Glass dark surface for floating hero cards */
