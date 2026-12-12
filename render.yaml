@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: quotedesk
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm --prefix client install --include=dev && npm run build:server && npm --prefix client run build
+    startCommand: node --no-warnings dist/server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.21.0
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: quotedesk-db
+          property: connectionString
+
+databases:
+  - name: quotedesk-db
+    plan: free

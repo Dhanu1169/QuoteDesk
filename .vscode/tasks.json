@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "QuoteDesk: Build All",
+      "type": "shell",
+      "command": "npm run build",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "QuoteDesk: Run Tests",
+      "type": "shell",
+      "command": "npm test",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "QuoteDesk: Start App (:4000)",
+      "type": "shell",
+      "command": "npm run start:win",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

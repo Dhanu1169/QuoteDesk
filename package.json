@@ -1,0 +1,42 @@
+{
+  "name": "quotedesk",
+  "version": "1.0.0",
+  "description": "QuoteDesk — Interactive B2B Client Proposals, Optional Scope & E-Signature Desk powered by Claude via Remote MCP (with zero AI inside).",
+  "type": "module",
+  "main": "dist/server/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch server/index.ts",
+    "dev:client": "npm --prefix client run dev",
+    "build:server": "tsc -p tsconfig.json",
+    "build:client": "npm --prefix client install && npm --prefix client run build",
+    "build": "npm run build:server && npm run build:client",
+    "start": "NODE_NO_WARNINGS=1 node dist/server/index.js",
+    "start:win": "node --no-warnings dist/server/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.3",
+    "uuid": "^11.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.0",
+    "@types/pg": "^8.11.11",
+    "@types/supertest": "^6.0.2",
+    "@types/uuid": "^10.0.0",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.6"
+  }
+}
