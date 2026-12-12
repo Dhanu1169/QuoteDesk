@@ -318,7 +318,12 @@ export const PublicQuotePage: React.FC = () => {
                             disabled={locked || togglingId === item.id}
                             checked={item.clientSelected}
                             onChange={(e) => handleToggleAddon(item.id, e.target.checked)}
-                            className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                            className="sr-only"
+                          />
+                          <span
+                            aria-hidden="true"
+                            data-checked={item.clientSelected ? 'true' : 'false'}
+                            className="toggle-pill mt-0.5"
                           />
                           <div>
                             <div className="flex items-center gap-2">
@@ -517,7 +522,7 @@ export const PublicQuotePage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={submittingSign}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-50"
+                    className="btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-50"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     {submittingSign

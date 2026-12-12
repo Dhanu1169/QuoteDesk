@@ -32,32 +32,84 @@ function renderMcpBrowserInfoPage(endpointUrl: string, workspaceName: string): s
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>QuoteDesk Remote MCP Server</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0b1020; color: #e2e8f0; margin: 0; padding: 32px 16px; }
-    .card { max-width: 720px; margin: 0 auto; background: #121a30; border: 1px solid #263354; border-radius: 16px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #0f3d2e; color: #34d399; border: 1px solid #10b98155; }
-    h1 { margin: 14px 0 8px; font-size: 24px; color: #fff; }
-    p { color: #94a3b8; line-height: 1.6; }
-    code, pre { background: #090d19; border: 1px solid #23304f; border-radius: 10px; color: #38bdf8; }
-    code { padding: 2px 6px; }
-    pre { padding: 14px; overflow-x: auto; font-size: 13px; }
-    ol { color: #cbd5e1; line-height: 1.7; padding-left: 20px; }
-    a { color: #60a5fa; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(79, 70, 229, 0.3) 0px, transparent 52%),
+        radial-gradient(at 85% 20%, rgba(14, 165, 233, 0.22) 0px, transparent 48%),
+        radial-gradient(at 70% 88%, rgba(16, 185, 129, 0.16) 0px, transparent 50%);
+      color: #e2e8f0;
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 16px;
+    }
+    .bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #4f46e5, #8b5cf6, #0ea5e9, #10b981, #4f46e5);
+    }
+    .card {
+      max-width: 680px;
+      margin: 16px auto;
+      background: rgba(17, 25, 45, 0.84);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: #34d399; box-shadow: 0 0 8px #34d399; }
+    h1 { margin: 16px 0 6px; font-size: 24px; letter-spacing: -0.02em; color: #fff; }
+    p { color: #94a3b8; line-height: 1.6; font-size: 14px; }
+    .url-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #070b15; border: 1px solid #263354; border-radius: 12px; padding: 12px 14px; margin: 14px 0;
+    }
+    .url-text { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; color: #7dd3fc; word-break: break-all; }
+    .copy-btn {
+      background: #4f46e5; color: #fff; border: 0; border-radius: 8px; padding: 7px 12px;
+      font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:hover { background: #4338ca; }
+    code { background: #0b1224; border: 1px solid #263354; border-radius: 7px; color: #7dd3fc; padding: 2px 7px; font-size: 12px; }
+    ol { color: #cbd5e1; line-height: 1.8; padding-left: 20px; font-size: 14px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 20px; }
+    a.cta {
+      display: inline-block; text-decoration: none; font-size: 13px; font-weight: 600;
+      color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      padding: 9px 14px; border-radius: 10px;
+    }
+    a.cta:hover { background: rgba(255,255,255,0.15); }
   </style>
 </head>
 <body>
+  <div class="bar"></div>
   <div class="card">
-    <span class="badge">MCP Streamable HTTP • Zero AI Inside</span>
+    <span class="badge"><span class="dot"></span> MCP Streamable HTTP • Zero AI Inside</span>
     <h1>QuoteDesk Remote MCP Endpoint</h1>
-    <p>Workspace: <strong>${escapeHtml(workspaceName)}</strong></p>
-    <p>This URL is a live Model Context Protocol (MCP) server built for Claude. Paste this URL directly into Claude instead of opening it as a webpage:</p>
-    <pre>${escapeHtml(endpointUrl)}</pre>
+    <p>Workspace: <strong style="color:#fff">${escapeHtml(workspaceName)}</strong></p>
+    <p>Paste this URL into <strong>Claude &rarr; Settings &rarr; Connectors</strong> instead of browsing it directly:</p>
+    <div class="url-box">
+      <span class="url-text" id="mcp-url">${escapeHtml(endpointUrl)}</span>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('mcp-url').textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy URL',1600)">Copy URL</button>
+    </div>
     <ol>
-      <li>Open <strong>Claude</strong> (claude.ai or Claude Desktop) &rarr; <strong>Settings</strong> &rarr; <strong>Connectors</strong>.</li>
-      <li>Click <strong>Add custom connector</strong>, name it <code>QuoteDesk</code>, paste the URL above, and leave auth empty (None).</li>
-      <li>Ask Claude: <em>"Turn these call notes into a QuoteDesk proposal for Acme Corp with 2 core deliverables and 1 optional add-on."</em></li>
+      <li>Open <strong>Claude</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Connectors</strong> &rarr; <strong>Add custom connector</strong>.</li>
+      <li>Name it <code>QuoteDesk</code>, paste the URL above, leave Authentication blank (None), and click <strong>Add</strong>.</li>
+      <li>Ask Claude: <em>"Create a proposal in QuoteDesk from these notes with 2 deliverables and 1 optional add-on."</em></li>
     </ol>
-    <p>Exposed MCP Tools: <code>create_quote</code>, <code>list_quotes</code>, <code>get_quote</code>, <code>update_quote</code>, <code>upsert_line_item</code>, <code>remove_line_item</code>, <code>publish_quote</code>, <code>reply_to_client</code>.</p>
-    <p><a href="/">Open QuoteDesk Web App &rarr;</a></p>
+    <div class="tools">
+      <code>create_quote</code><code>list_quotes</code><code>get_quote</code><code>update_quote</code>
+      <code>upsert_line_item</code><code>remove_line_item</code><code>publish_quote</code><code>reply_to_client</code>
+    </div>
+    <a class="cta" href="/">Open QuoteDesk Web App &rarr;</a>
   </div>
 </body>
 </html>`;

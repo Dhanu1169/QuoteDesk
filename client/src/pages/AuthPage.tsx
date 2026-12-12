@@ -72,7 +72,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated }) => {
 
             <h1 className="font-display mt-12 text-4xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-5xl">
               Claude drafts the deal.
-              <span className="block bg-gradient-to-r from-indigo-300 via-sky-300 to-emerald-300 bg-clip-text text-transparent">
+              <span className="gradient-text-flow block">
                 QuoteDesk gets it signed.
               </span>
             </h1>
@@ -114,7 +114,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated }) => {
           </div>
 
           {/* Floating Visual Mini Preview */}
-          <div className="animate-float mt-10 hidden max-w-md rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md sm:block">
+          <div className="animate-float glass-dark mt-10 hidden max-w-md rounded-2xl border border-white/15 p-4 sm:block">
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-mono-code text-[11px] text-indigo-300">QD-2026-003 • LIVE CLIENT PORTAL</div>
@@ -149,7 +149,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated }) => {
                 type="button"
                 onClick={handleOneClickDemo}
                 disabled={loading}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 disabled:opacity-50"
+                className="btn-shimmer inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 disabled:opacity-50"
               >
                 Enter Demo
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -249,7 +249,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated }) => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.99] disabled:opacity-50"
+                  className="btn-shimmer inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.99] disabled:opacity-50"
                 >
                   <Lock className="h-4 w-4" />
                   {loading ? 'Signing in...' : tab === 'login' ? 'Sign In' : 'Create Workspace'}

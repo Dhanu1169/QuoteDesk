@@ -331,7 +331,7 @@ export const QuoteEditorPage: React.FC = () => {
                 type="button"
                 onClick={handlePublish}
                 disabled={publishing || saving}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:opacity-50"
+                className="btn-shimmer inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5" />
                 {status === 'DRAFT' ? 'Publish Live' : 'Publish & Copy'}
