@@ -249,6 +249,10 @@ export const PublicQuotePage: React.FC = () => {
                   <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-slate-300">
                     <Calendar className="h-3 w-3" />
                     Valid until {quote.validUntil}
+                    {(() => {
+                      const days = Math.ceil((new Date(quote.validUntil).getTime() - Date.now()) / 86400000);
+                      return Number.isFinite(days) && days >= 0 ? ` (${days}d left)` : '';
+                    })()}
                   </div>
                 )}
               </div>

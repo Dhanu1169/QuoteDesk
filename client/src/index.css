@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @layer base {
   :root {
-    --surface-bg: #f8fafc;
+    --surface-bg: #f4f7fb;
     --card-border: rgba(226, 232, 240, 0.9);
     --brand-indigo: #4f46e5;
   }
@@ -20,7 +26,7 @@
   }
 
   ::selection {
-    background: rgba(79, 70, 229, 0.18);
+    background: rgba(79, 70, 229, 0.2);
     color: #1e1b4b;
   }
 
@@ -41,7 +47,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Sleek custom scrollbars */
   ::-webkit-scrollbar {
     width: 7px;
     height: 7px;
@@ -54,15 +59,17 @@
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(100, 116, 139, 0.7);
+    background: rgba(100, 116, 139, 0.75);
   }
 }
 
-/* Signature SaaS Keyframes */
+/* =========================================================
+   FAMOUS MODERN SAAS & 3D CSS KEYFRAMES
+   ========================================================= */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -73,7 +80,7 @@
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.95);
   }
   to {
     opacity: 1;
@@ -83,19 +90,37 @@
 
 @keyframes softFloat {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-7px) rotate(0.4deg);
+  }
+}
+
+@keyframes orbFloatA {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(28px, -22px) scale(1.08);
+  }
+}
+
+@keyframes orbFloatB {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-24px, 20px) scale(1.06);
   }
 }
 
 @keyframes statusPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 9px rgba(16, 185, 129, 0);
   }
 }
 
@@ -116,143 +141,277 @@
     background-position: 0% 0%, 100% 0%, 50% 100%;
   }
   50% {
-    background-position: 20% 25%, 80% 15%, 65% 85%;
+    background-position: 24% 28%, 76% 18%, 62% 82%;
+  }
+}
+
+@keyframes borderSpin {
+  to {
+    --border-angle: 360deg;
   }
 }
 
 @keyframes btnShine {
   0% {
-    transform: translateX(-120%) skewX(-18deg);
+    transform: translateX(-130%) skewX(-20deg);
   }
   100% {
-    transform: translateX(220%) skewX(-18deg);
+    transform: translateX(230%) skewX(-20deg);
+  }
+}
+
+@keyframes badgeGlide {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(3px);
   }
 }
 
 @layer components {
   .animate-fade-up {
-    animation: fadeInUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .animate-scale-in {
-    animation: scaleIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: scaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .animate-float {
     animation: softFloat 5.5s ease-in-out infinite;
   }
 
-  .stagger-1 { animation-delay: 40ms; }
-  .stagger-2 { animation-delay: 90ms; }
-  .stagger-3 { animation-delay: 140ms; }
-  .stagger-4 { animation-delay: 190ms; }
+  .animate-orb-a {
+    animation: orbFloatA 10s ease-in-out infinite;
+  }
+
+  .animate-orb-b {
+    animation: orbFloatB 12s ease-in-out infinite;
+  }
+
+  .animate-badge-glide {
+    animation: badgeGlide 2.8s ease-in-out infinite;
+  }
+
+  .stagger-1 { animation-delay: 50ms; }
+  .stagger-2 { animation-delay: 110ms; }
+  .stagger-3 { animation-delay: 170ms; }
+  .stagger-4 { animation-delay: 230ms; }
 
   .pulse-dot {
-    animation: statusPulse 2.2s infinite;
+    animation: statusPulse 2.1s infinite;
   }
 
-  /* Animated multi-stop top accent bar */
+  /* Animated Top Rainbow Ribbon */
   .brand-accent-bar {
-    height: 3px;
-    background: linear-gradient(90deg, #4f46e5, #8b5cf6, #0ea5e9, #10b981, #4f46e5);
-    background-size: 240% 100%;
-    animation: gradientFlow 7s ease infinite;
-  }
-
-  /* Animated gradient hero text */
-  .gradient-text-flow {
-    background: linear-gradient(120deg, #a5b4fc 0%, #7dd3fc 42%, #6ee7b7 78%, #a5b4fc 100%);
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    height: 3.5px;
+    background: linear-gradient(90deg, #4f46e5, #8b5cf6, #ec4899, #0ea5e9, #10b981, #4f46e5);
+    background-size: 260% 100%;
     animation: gradientFlow 6s ease infinite;
   }
 
-  /* Frosted glass sticky navigation */
+  /* Animated Gradient Text */
+  .gradient-text-flow {
+    background: linear-gradient(115deg, #a5b4fc 0%, #38bdf8 35%, #34d399 68%, #c084fc 100%);
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientFlow 5.5s ease infinite;
+  }
+
+  .gradient-brand-dark {
+    background: linear-gradient(115deg, #312e81 0%, #4f46e5 45%, #0284c7 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientFlow 7s ease infinite;
+  }
+
+  /* Frosted Glass Sticky Navigation */
   .glass-header {
     background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
   }
 
-  /* Glass dark surface for floating hero cards */
+  /* Dark Glassmorphism Card */
   .glass-dark {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px -12px rgba(2, 6, 23, 0.6);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 40px -14px rgba(2, 6, 23, 0.65);
   }
 
-  /* Elevated SaaS card with inner highlight + ambient glow */
+  /* Soft Mesh Page Backdrop for Dashboard */
+  .dashboard-aurora-bg {
+    background-color: #f4f7fb;
+    background-image:
+      radial-gradient(at 8% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 42%),
+      radial-gradient(at 92% 4%, rgba(14, 165, 233, 0.08) 0px, transparent 38%),
+      radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 45%);
+  }
+
+  /* Animated Conic Rotating Border Glow (Famous Vercel/Stripe Effect) */
+  .conic-glow-frame {
+    position: relative;
+    padding: 1.5px;
+    border-radius: 1.1rem;
+    background: conic-gradient(
+      from var(--border-angle),
+      rgba(99, 102, 241, 0.85),
+      rgba(56, 189, 248, 0.85),
+      rgba(16, 185, 129, 0.8),
+      rgba(168, 85, 247, 0.85),
+      rgba(99, 102, 241, 0.85)
+    );
+    animation: borderSpin 5.5s linear infinite;
+    box-shadow: 0 14px 36px -14px rgba(79, 70, 229, 0.35);
+  }
+
+  /* Elevated Card + Specular Sheen + Smooth 3D Lift */
   .card-elevated {
     background-color: #ffffff;
-    border: 1px solid rgba(226, 232, 240, 0.9);
+    border: 1px solid rgba(226, 232, 240, 0.92);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.8),
-      0 1px 2px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 1px 3px rgba(15, 23, 42, 0.04),
       0 10px 26px -14px rgba(15, 23, 42, 0.09);
     transition:
-      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.22s ease;
+      transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.26s ease;
+  }
+
+  .card-elevated-hover {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-elevated-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  .card-elevated-hover:hover::before {
+    left: 140%;
   }
 
   .card-elevated-hover:hover {
-    transform: translateY(-2px);
-    border-color: rgba(165, 180, 252, 0.95);
+    transform: translateY(-4px) scale(1.005);
+    border-color: rgba(129, 140, 248, 0.7);
     box-shadow:
-      0 6px 16px rgba(15, 23, 42, 0.05),
-      0 20px 38px -14px rgba(79, 70, 229, 0.16);
+      0 10px 24px rgba(15, 23, 42, 0.06),
+      0 24px 44px -14px rgba(79, 70, 229, 0.2);
   }
 
-  /* Aurora mesh gradient background */
+  /* 3D Icon Spin inside KPI Cards */
+  .icon-3d-flip {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .group:hover .icon-3d-flip {
+    transform: rotateY(360deg) scale(1.08);
+  }
+
+  /* =========================================================
+     TRUE 3D PERSPECTIVE FLIP CARDS (Auth & Dashboard)
+     ========================================================= */
+  .flip-scene {
+    perspective: 1400px;
+  }
+
+  .flip-card-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flip-card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  /* Hover-activated 3D flip card for Dashboard Interactive Showcase */
+  .flip-hover-card:hover .flip-card-inner,
+  .flip-hover-card:focus-within .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-face-back {
+    transform: rotateY(180deg);
+  }
+
+  /* Aurora Mesh Hero Background */
   .hero-mesh {
-    background-color: #0b1120;
+    background-color: #090e1c;
     background-image:
-      radial-gradient(at 12% 18%, rgba(79, 70, 229, 0.34) 0px, transparent 52%),
-      radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.24) 0px, transparent 48%),
-      radial-gradient(at 72% 88%, rgba(16, 185, 129, 0.18) 0px, transparent 50%);
-    background-size: 130% 130%;
-    animation: auroraDrift 14s ease-in-out infinite;
+      radial-gradient(at 12% 18%, rgba(79, 70, 229, 0.38) 0px, transparent 52%),
+      radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.28) 0px, transparent 48%),
+      radial-gradient(at 72% 88%, rgba(16, 185, 129, 0.22) 0px, transparent 50%);
+    background-size: 135% 135%;
+    animation: auroraDrift 13s ease-in-out infinite;
   }
 
   .dot-grid {
-    background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
     background-size: 22px 22px;
   }
 
-  /* Shimmer hover sheen for primary CTA buttons */
+  /* Magnetic Shimmer CTA Button */
   .btn-shimmer {
     position: relative;
     overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.22s ease, background-color 0.2s ease;
   }
   .btn-shimmer::after {
     content: '';
     position: absolute;
     inset: 0;
-    width: 45%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-    transform: translateX(-140%) skewX(-18deg);
+    width: 48%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: translateX(-150%) skewX(-20deg);
     pointer-events: none;
   }
   .btn-shimmer:hover::after {
-    animation: btnShine 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: btnShine 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-shimmer:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.45);
+  }
+  .btn-shimmer:active {
+    transform: translateY(0px) scale(0.985);
   }
 
   /* Modern CSS Pill Toggle Switch */
   .toggle-pill {
     position: relative;
-    width: 38px;
+    width: 40px;
     height: 22px;
     border-radius: 9999px;
     background-color: #cbd5e1;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.22s ease, box-shadow 0.22s ease;
     flex-shrink: 0;
   }
   .toggle-pill[data-checked="true"] {
-    background-color: #4f46e5;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    background: linear-gradient(90deg, #4f46e5, #6366f1);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
   }
   .toggle-pill::after {
     content: '';
@@ -263,11 +422,11 @@
     height: 16px;
     border-radius: 9999px;
     background: #ffffff;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .toggle-pill[data-checked="true"]::after {
-    transform: translateX(16px);
+    transform: translateX(18px);
   }
 }
 
@@ -275,11 +434,19 @@
   .animate-fade-up,
   .animate-scale-in,
   .animate-float,
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-badge-glide,
   .pulse-dot,
   .brand-accent-bar,
   .gradient-text-flow,
-  .hero-mesh {
+  .gradient-brand-dark,
+  .hero-mesh,
+  .conic-glow-frame {
     animation: none !important;
+  }
+  .flip-card-inner {
+    transition: none !important;
   }
 }
 
